@@ -1,0 +1,112 @@
+# Welcome to the raiden-js documentation
+## Table of contents
+* [Channel](#Channel)
+    * [getChannels](#getChannels)
+    * [getChannel](#getChannel)
+    * [getChannelsForToken](#getChannelsFor)
+    * [getPartners](#getPartners)
+* [Token](#Token)
+    * [newTokenNetwork](#newTokenNetwork)
+    * [getRegisteredTokens](#getRegisteredTokens)
+* [Misc](#Misc)
+    * [url](#url)
+    * [setProvider](#setProvider)
+    * [isConnected](#isConnected)
+    * [address](#address)
+## Channel
+all the possible interaction with channels in the raiden node
+### getChannels
+query All the usettled channels of the node address
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channel = raiden.getChannels();
+console.log(channel);
+```
+### getChannel
+Query information about one of node address channels. The channel is specified by the address of the token and the partner’s address.
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channel = raiden.getChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER")
+console.log(channel);
+```
+### getChannelsFor
+Get a list of all unsettled channels for the given token address.
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channels = raiden.getChannelsFor("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+console.log(channels);
+```
+### getPartners
+Returns a list of all partners with whom you have non-settled channels for a certain token.
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channels = raiden.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+console.log(channels);
+```
+## Token
+this section contains all the possible interaction with token networks in the raiden node
+### newTokenNetwork
+Registers a token. If a token is not registered yet (i.e.: A token network for that token does not exist in the registry), we need to register it by deploying a token network contract for that token.
+**Note: For the Raiden Red Eyes release, it will not be possible to register more than one token, due to security reasons in order to minimise possible loss of funds in the case of bugs. The one token that will be registered is W-ETH.**
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let token_network = raiden.newTokenNetwork("0x49ca7c2dabc2112a3d3b703493904fa96b67eec6")
+console.log(token_network);
+```
+### getRegisteredTokens
+Returns a list of addresses of all registered tokens.
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let tokens = raiden.getRegisteredTokens()
+console.log(tokens);
+```
+## Misc
+### Url
+it's the url of the raiden node
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+console.log(raiden.url());
+```
+### setProvider
+Change provider url.
+
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.setProvider("http://localhost:9090")
+console.log(raiden.url());
+```
+### isConnected
+return whether a connection can be established with the raiden node
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+console.log(raiden.isConnected());
+
+```
+
+### address
+it contains the address node, it's null if the a connection with the node cannot be established.
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+console.log(raiden.address);
+
+```
