@@ -24,6 +24,16 @@ let raiden = new Raiden("http://localhost:5001")
 let channel = raiden.getChannels();
 console.log(channel);
 ```
+Asyncronous alternative:
+```js
+const Raiden = require('../index.js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.getChannelsAsync((value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+```
 ### getChannel
 Query information about one of node address channels. The channel is specified by the address of the token and the partner’s address.
 ```js
@@ -33,14 +43,35 @@ let raiden = new Raiden("http://localhost:5001")
 let channel = raiden.getChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER")
 console.log(channel);
 ```
+Asyncronous alternative:
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.getChannelAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER" , (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+
+```
 ### getChannelsFor
 Get a list of all unsettled channels for the given token address.
 ```js
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channels = raiden.getChannelsFor("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+let channels = raiden.getChannelsForToken("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(channels);
+```
+Asyncronous alternative
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.getChannelsForTokenAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
 ```
 ### getPartners
 Returns a list of all partners with whom you have non-settled channels for a certain token.
@@ -50,6 +81,17 @@ const Raiden = require('raiden-js')
 let raiden = new Raiden("http://localhost:5001")
 let channels = raiden.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(channels);
+```
+
+Asyncronous alternative
+```js
+const Raiden = require('../index.js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
 ```
 ## Token
 this section contains all the possible interaction with token networks in the raiden node
