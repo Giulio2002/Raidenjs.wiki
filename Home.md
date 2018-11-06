@@ -26,7 +26,7 @@ console.log(channel);
 ```
 Asyncronous alternative:
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 raiden.getChannelsAsync((value, error) => {
@@ -85,7 +85,7 @@ console.log(channels);
 
 Asyncronous alternative
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 raiden.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
