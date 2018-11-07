@@ -96,6 +96,47 @@ raiden.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, er
 	console.log(value)
 })
 ```
+
+### openChannel
+Open a new channel.
+
+** Note: this method takes 1.30 minute for be executed, so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.openChannel("0x61C808D82A3Ac53231750daDc13c777b59310bD9","0xc778417E063141139Fce010982780140Aa0cD5Ab",5000000, 500 , (value, error) => {
+	if(error) throw error
+	console.log(value)
+})
+```
+
+### closeChannel
+Open a new channel.
+
+** Note: this method takes 10 seconds to be executed so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.closeChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", (value, error) => {
+	if(error) throw error
+	console.log(value)
+})
+```
+### deposit
+Increase the deposit of one of your channels.
+
+** Note: it doesn't exist a syncronous version of this method, and it won't never be implemented**
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.deposit("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", 5000, (value, error) => {
+	if(error) throw error
+	console.log(value)
+})
+```
 ## Token
 this section contains all the possible interaction with token networks in the raiden node
 ### newTokenNetwork
