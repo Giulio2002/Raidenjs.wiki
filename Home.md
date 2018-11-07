@@ -105,6 +105,16 @@ let raiden = new Raiden("http://localhost:5001")
 let token_network = raiden.newTokenNetwork("0x49ca7c2dabc2112a3d3b703493904fa96b67eec6")
 console.log(token_network);
 ```
+Asyncronous alternative:
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.newTokenNetworkAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+```
 ### getRegisteredTokens
 Returns a list of addresses of all registered tokens.
 ```js
@@ -113,6 +123,16 @@ const Raiden = require('raiden-js')
 let raiden = new Raiden("http://localhost:5001")
 let tokens = raiden.getRegisteredTokens()
 console.log(tokens);
+```
+Asyncronous alternative:
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.getRegisteredTokensAsync((value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
 ```
 ## Misc
 ### Url
