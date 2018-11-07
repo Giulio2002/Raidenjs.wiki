@@ -100,7 +100,7 @@ raiden.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, er
 ### openChannel
 Open a new channel.
 
-** Note: this method takes 1.30 minute for be executed, so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
+**Note: this method takes 1.30 minute for be executed, so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
 const Raiden = require('raiden-js')
 
@@ -114,7 +114,7 @@ raiden.openChannel("0x61C808D82A3Ac53231750daDc13c777b59310bD9","0xc778417E06314
 ### closeChannel
 Open a new channel.
 
-** Note: this method takes 10 seconds to be executed so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
+**Note: this method takes 10 seconds to be executed so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
 const Raiden = require('raiden-js')
 
@@ -127,7 +127,7 @@ raiden.closeChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3
 ### deposit
 Increase the deposit of one of your channels.
 
-** Note: it doesn't exist a syncronous version of this method, and it won't never be implemented**
+**Note: it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
 const Raiden = require('raiden-js')
 
