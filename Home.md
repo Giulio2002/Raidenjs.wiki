@@ -214,6 +214,15 @@ raiden.joinTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", 500,(value
 ### leaveTokenNetwork
 Leave a token network. The request will only return once all blockchain calls for closing/settling a channel have completed.
 **Note: this request have a maximun timeout of 90 seconds. it doesn't exist a syncronous version of this method, and it won't never be implemented**
+```js
+const Raiden = require('../index.js')
+
+let raiden = new Raiden("http://localhost:5001")
+raiden.leaveTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+```
 ## Misc
 ### Url
 it's the url of the raiden node
