@@ -14,6 +14,7 @@
     * [getJoinedTokenNetworks](#getJoinedTokenNetworks)
     * [joinTokenNetwork](#joinTokenNetwork)
     * [leaveTokenNetwork](#leaveTokenNetwork)
+    * [initPayment](#initPayment)
 * [Misc](#Misc)
     * [url](#url)
     * [setProvider](#setProvider)
