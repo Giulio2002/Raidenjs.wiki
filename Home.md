@@ -115,7 +115,7 @@ raiden.openChannel("0x61C808D82A3Ac53231750daDc13c777b59310bD9","0xc778417E06314
 ```
 
 ### closeChannel
-Ask to close the Channel, both the node and the partner must agree in closing the Channel to in order to close it
+Ask to close the Channel, both the node and the partner must agree in closing the Channel in order to close it
 
 **Note: this method takes 10 seconds to be executed so be patient, it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
