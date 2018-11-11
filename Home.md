@@ -184,14 +184,14 @@ raiden.getRegisteredTokensAsync((value, error) => {
 ### getJoinedTokenNetworks
 The method will return a JSON object where each key is a token address for which you have opened channels.
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 console.log(raiden.getJoinedTokenNetworks());
 ```
 Asyncronous alternative:
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 raiden.getJoinedTokenNetworksAsync((value, error) => {
@@ -203,7 +203,7 @@ raiden.getJoinedTokenNetworksAsync((value, error) => {
 Automatically join a token network. The request will only return once all blockchain calls for opening and/or depositing to a channel have completed.
 **note: the first argument for this function is the amount of funding you want to put into the network. it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 raiden.joinTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", 500,(value, error) => {
@@ -215,10 +215,28 @@ raiden.joinTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", 500,(value
 Leave a token network. The request will only return once all blockchain calls for closing/settling a channel have completed.
 **Note: this request have a maximun timeout of 90 seconds. it doesn't exist a syncronous version of this method, and it won't never be implemented**
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 raiden.leaveTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+```
+### initPayment 
+Initiate a payment.
+
+The request will only return once the payment either succeeded or failed. A payment can fail due to the expiration of a lock, the target being offline, channels on the path to the target not having enough settle time  in order to allow the payment to be propagated safely, not enough funds etc.
+**Note: this request have a maximun timeout of 90 seconds. it doesn't exist a syncronous version of this method, and it won't never be implemented**
+```js
+const Raiden = require('raiden-js')
+const tx = {
+	to: "0x61C808D82A3Ac53231750daDc13c777b59310bD9",
+	value: 500,
+	token: "0xc778417E063141139Fce010982780140Aa0cD5Ab",
+}
+let raiden = new Raiden("http://localhost:5001")
+raiden.initPayment(tx , (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
