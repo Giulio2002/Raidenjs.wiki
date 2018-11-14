@@ -24,6 +24,7 @@
     * [setProvider](#setProvider)
     * [isConnected](#isConnected)
     * [address](#address)
+    * [getInternalEvents](#getInternalEvents)
 ## Channel
 all the possible interaction with channels in the raiden node
 ### getChannels
@@ -321,4 +322,12 @@ const Raiden = require('raiden-js')
 let raiden = new Raiden("http://localhost:5001")
 console.log(raiden.address);
 
+```
+### getInternalEvents
+Query for Raiden internal node events.
+```js
+const Raiden = require('../index.js')
+
+let raiden = new Raiden("http://localhost:5001")
+console.log(raiden.getInternalEvents())
 ```
