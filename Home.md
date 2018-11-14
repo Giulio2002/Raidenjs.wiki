@@ -252,7 +252,7 @@ raiden.initPayment(tx , (value, error) => {
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channel = raiden.getTokenNetworksCreationEvents()
+let events = raiden.getTokenNetworksCreationEvents()
 console.log(channel);
 ```
 Asyncronous alternatives
@@ -260,7 +260,7 @@ Asyncronous alternatives
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channel = raiden.getTokenNetworksCreationEventsAsync((value, error) => {
+let events = raiden.getTokenNetworksCreationEventsAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -271,19 +271,10 @@ Get Every Blockchain events related to a specific Token Network.
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channel = raiden.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+// You can also specify a partner in the second argument if you want a more accurate research
+let events = raiden.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(channel);
 ``` 
-Asyncronous alternative:
-```js
-const Raiden = require('../index.js')
-
-let raiden = new Raiden("http://localhost:5001")
-raiden.getTokenNetworkEventsAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
-	if(error) throw error
-	console.log(value)
-})
-```
 ## Misc
 ### Url
 it's the url of the raiden node
