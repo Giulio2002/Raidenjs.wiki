@@ -15,6 +15,7 @@
     * [joinTokenNetwork](#joinTokenNetwork)
     * [leaveTokenNetwork](#leaveTokenNetwork)
     * [initPayment](#initPayment)
+* [Blockchain](#Blockchain)
 * [Misc](#Misc)
     * [url](#url)
     * [setProvider](#setProvider)
@@ -238,6 +239,26 @@ const tx = {
 }
 let raiden = new Raiden("http://localhost:5001")
 raiden.initPayment(tx , (value, error) => {
+	if(error) throw error.toString()
+	console.log(value)
+})
+```
+## Blockchain
+### getTokenNetworksCreationEvents
+
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channel = raiden.getTokenNetworksCreationEvents()
+console.log(channel);
+```
+Asyncronous alternatives
+```js
+const Raiden = require('raiden-js')
+
+let raiden = new Raiden("http://localhost:5001")
+let channel = raiden.getTokenNetworksCreationEventsAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
