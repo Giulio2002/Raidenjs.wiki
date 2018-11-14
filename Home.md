@@ -16,6 +16,7 @@
     * [leaveTokenNetwork](#leaveTokenNetwork)
     * [initPayment](#initPayment)
 * [Blockchain](#Blockchain)
+    * [getTokenNetworksCreationEvents](getTokenNetworksCreationEvents)
 * [Misc](#Misc)
     * [url](#url)
     * [setProvider](#setProvider)
