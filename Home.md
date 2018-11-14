@@ -279,7 +279,7 @@ console.log(events);
 ### getPaymentEventHistory
 Query the payment history. This includes successful (EventPaymentSentSuccess) and failed (EventPaymentSentFailed) sent payments as well as received payments (EventPaymentReceivedSuccess). 
 ```js
-const Raiden = require('../index.js')
+const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 console.log(raiden.getPaymentEventHistory("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9"))
