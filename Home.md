@@ -18,6 +18,7 @@
 * [Blockchain](#Blockchain)
     * [getTokenNetworksCreationEvents](#getTokenNetworksCreationEvents)
     * [getTokenNetworkEvents](#getTokenNetworkEvents)
+    * [getPaymentEventHistory](#getPaymentEventHistory)
 * [Misc](#Misc)
     * [url](#url)
     * [setProvider](#setProvider)
@@ -275,6 +276,14 @@ let raiden = new Raiden("http://localhost:5001")
 let events = raiden.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(events);
 ``` 
+### getPaymentEventHistory
+Query the payment history. This includes successful (EventPaymentSentSuccess) and failed (EventPaymentSentFailed) sent payments as well as received payments (EventPaymentReceivedSuccess). 
+```js
+const Raiden = require('../index.js')
+
+let raiden = new Raiden("http://localhost:5001")
+console.log(raiden.getPaymentEventHistory("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9"))
+```
 ## Misc
 ### Url
 it's the url of the raiden node
