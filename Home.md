@@ -89,8 +89,8 @@ Returns a list of all partners with whom you have non-settled channels for a cer
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channels = raiden.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
-console.log(channels);
+let partners = raiden.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+console.log(partners);
 ```
 
 Asyncronous alternative
@@ -253,14 +253,14 @@ const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 let events = raiden.getTokenNetworksCreationEvents()
-console.log(channel);
+console.log(events);
 ```
 Asyncronous alternatives
 ```js
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let events = raiden.getTokenNetworksCreationEventsAsync((value, error) => {
+raiden.getTokenNetworksCreationEventsAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -273,7 +273,7 @@ const Raiden = require('raiden-js')
 let raiden = new Raiden("http://localhost:5001")
 // You can also specify a partner in the second argument if you want a more accurate research
 let events = raiden.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
-console.log(channel);
+console.log(events);
 ``` 
 ## Misc
 ### Url
