@@ -33,7 +33,7 @@ query All the usettled channels of the node address
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channel = raiden.getChannels();
+let channel = raiden.channel.getChannels();
 console.log(channel);
 ```
 Asyncronous alternative:
@@ -41,7 +41,7 @@ Asyncronous alternative:
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getChannelsAsync((value, error) => {
+raiden.channel.getChannelsAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -52,7 +52,7 @@ Query information about one of node address channels. The channel is specified b
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channel = raiden.getChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER")
+let channel = raiden.channel.getChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER")
 console.log(channel);
 ```
 Asyncronous alternative:
@@ -60,7 +60,7 @@ Asyncronous alternative:
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getChannelAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER" , (value, error) => {
+raiden.channel.getChannelAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", "YOUR PARTNER" , (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -72,7 +72,7 @@ Get a list of all unsettled channels for the given token address.
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let channels = raiden.getChannelsForToken("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+let channels = raiden.channel.getChannelsForToken("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(channels);
 ```
 Asyncronous alternative
@@ -80,7 +80,7 @@ Asyncronous alternative
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getChannelsForTokenAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+raiden.channel.getChannelsForTokenAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -91,7 +91,7 @@ Returns a list of all partners with whom you have non-settled channels for a cer
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let partners = raiden.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+let partners = raiden.channel.getPartners("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(partners);
 ```
 
@@ -100,7 +100,7 @@ Asyncronous alternative
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+raiden.channel.getPartnersAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -114,7 +114,7 @@ Open a new channel.
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.openChannel("0x61C808D82A3Ac53231750daDc13c777b59310bD9","0xc778417E063141139Fce010982780140Aa0cD5Ab",5000000, 500 , (value, error) => {
+raiden.channel.openChannel("0x61C808D82A3Ac53231750daDc13c777b59310bD9","0xc778417E063141139Fce010982780140Aa0cD5Ab",5000000, 500 , (value, error) => {
 	if(error) throw error
 	console.log(value)
 })
@@ -128,7 +128,7 @@ Ask to close the Channel, both the node and the partner must agree in closing th
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.closeChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", (value, error) => {
+raiden.channel.closeChannel("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", (value, error) => {
 	if(error) throw error
 	console.log(value)
 })
@@ -141,7 +141,7 @@ Increase the deposit of one of your channels.
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.deposit("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", 5000, (value, error) => {
+raiden.channel.deposit("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9", 5000, (value, error) => {
 	if(error) throw error
 	console.log(value)
 })
@@ -155,7 +155,7 @@ Registers a token. If a token is not registered yet (i.e.: A token network for t
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let token_network = raiden.newTokenNetwork("0x49ca7c2dabc2112a3d3b703493904fa96b67eec6")
+let token_network = raiden.token.newTokenNetwork("0x49ca7c2dabc2112a3d3b703493904fa96b67eec6")
 console.log(token_network);
 ```
 Asyncronous alternative:
@@ -163,7 +163,7 @@ Asyncronous alternative:
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.newTokenNetworkAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+raiden.token.newTokenNetworkAsync("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -174,7 +174,7 @@ Returns a list of addresses of all registered tokens.
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let tokens = raiden.getRegisteredTokens()
+let tokens = raiden.token.getRegisteredTokens()
 console.log(tokens);
 ```
 Asyncronous alternative:
@@ -182,7 +182,7 @@ Asyncronous alternative:
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getRegisteredTokensAsync((value, error) => {
+raiden.token.getRegisteredTokensAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -193,14 +193,14 @@ The method will return a JSON object where each key is a token address for which
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-console.log(raiden.getJoinedTokenNetworks());
+console.log(raiden.token.getJoinedTokenNetworks());
 ```
 Asyncronous alternative:
 ```js
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getJoinedTokenNetworksAsync((value, error) => {
+raiden.token.getJoinedTokenNetworksAsync((value, error) => {
 	if(error) throw error
 	console.log(value)
 })
@@ -212,7 +212,7 @@ Automatically join a token network. The request will only return once all blockc
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.joinTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", 500,(value, error) => {
+raiden.token.joinTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", 500,(value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -224,7 +224,7 @@ Leave a token network. The request will only return once all blockchain calls fo
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.leaveTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
+raiden.token.leaveTokenNetwork("0xc778417E063141139Fce010982780140Aa0cD5Ab", (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -242,7 +242,7 @@ const tx = {
 	token: "0xc778417E063141139Fce010982780140Aa0cD5Ab",
 }
 let raiden = new Raiden("http://localhost:5001")
-raiden.initPayment(tx , (value, error) => {
+raiden.token.initPayment(tx , (value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -254,7 +254,7 @@ raiden.initPayment(tx , (value, error) => {
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-let events = raiden.getTokenNetworksCreationEvents()
+let events = raiden.events.getTokenNetworksCreationEvents()
 console.log(events);
 ```
 Asyncronous alternatives
@@ -262,7 +262,7 @@ Asyncronous alternatives
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-raiden.getTokenNetworksCreationEventsAsync((value, error) => {
+raiden.events.getTokenNetworksCreationEventsAsync((value, error) => {
 	if(error) throw error.toString()
 	console.log(value)
 })
@@ -274,7 +274,7 @@ const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
 // You can also specify a partner in the second argument if you want a more accurate research
-let events = raiden.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
+let events = raiden.events.getTokenNetworkEvents("0xc778417E063141139Fce010982780140Aa0cD5Ab")
 console.log(events);
 ``` 
 ### getPaymentEventHistory
@@ -283,7 +283,7 @@ Query the payment history. This includes successful (EventPaymentSentSuccess) an
 const Raiden = require('raiden-js')
 
 let raiden = new Raiden("http://localhost:5001")
-console.log(raiden.getPaymentEventHistory("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9"))
+console.log(raiden.events.getPaymentEventHistory("0xc778417E063141139Fce010982780140Aa0cD5Ab", "0x61C808D82A3Ac53231750daDc13c777b59310bD9"))
 ```
 ## Misc
 ### Url
@@ -329,5 +329,5 @@ Query for Raiden internal node events.
 const Raiden = require('../index.js')
 
 let raiden = new Raiden("http://localhost:5001")
-console.log(raiden.getInternalEvents())
+console.log(raiden.events.getInternalEvents())
 ```
